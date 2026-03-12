@@ -1,26 +1,360 @@
 ---
-import '../styles/global.css';
-// Component Imports
-import Button from '../components/Button.astro';
+import {
+	ArrowRight,
+	AudioLines,
+	BrainCircuit,
+	Code2,
+	Headphones,
+	Mic2,
+	Newspaper,
+	PlayCircle,
+	Podcast,
+	Rocket,
+	Sparkles,
+} from 'lucide-react';
 
-// Full Astro Component Syntax:
-// https://docs.astro.build/basics/astro-components/
+import MainLayout from '@/layouts/main.astro';
+
+const heroPlatforms = ['Spotify', 'Apple Podcasts', 'YouTube'];
+
+const pillars = [
+	{
+		title: 'Noticias AI de la semana',
+		description: 'Lo que importa de verdad: modelos, anuncios, movimientos de producto y el ruido que conviene filtrar.',
+		icon: Newspaper,
+		accent:
+			'from-fuchsia-500/25 via-fuchsia-400/10 to-transparent shadow-[0_0_40px_rgba(232,121,249,0.2)]',
+	},
+	{
+		title: 'AI para developers',
+		description: 'Cómo cambia el trabajo real: flujos, tooling, velocidad de entrega y criterio técnico cuando todo se acelera.',
+		icon: Code2,
+		accent:
+			'from-cyan-400/25 via-sky-400/10 to-transparent shadow-[0_0_40px_rgba(34,211,238,0.18)]',
+	},
+	{
+		title: 'Herramientas y productos nuevos',
+		description: 'Probamos lo que sale, separamos hype de utilidad y señalamos qué merece tiempo de un builder.',
+		icon: Sparkles,
+		accent:
+			'from-amber-400/25 via-orange-300/10 to-transparent shadow-[0_0_40px_rgba(251,191,36,0.16)]',
+	},
+];
+
+const hosts = [
+	{
+		name: 'Jorge Masta',
+		role: 'Cofundador y CTO de AIOS',
+		description:
+			'Developer y maker centrado en AI, software y producto. Comparte proyectos y aprendizajes sobre React, React Native y serverless.',
+		image: '/hosts/jorge-masta.svg',
+		tags: ['AIOS', 'React Native', 'Producto'],
+		glow: 'bg-fuchsia-500/30',
+	},
+	{
+		name: 'Antonio Sejas',
+		role: 'Software engineer · Automattic',
+		description:
+			'Ingeniero de software de Madrid afincado en Canarias. Tiene un MSc en IA y trabaja en tooling para developers como WordPress Playground y Studio.',
+		image: '/hosts/antonio-sejas.svg',
+		tags: ['Automattic', 'MSc IA', 'Developer tooling'],
+		glow: 'bg-cyan-400/30',
+	},
+];
+
+const platforms = [
+	{
+		name: 'Spotify',
+		status: 'Link activo al lanzamiento',
+		description: 'Seguimiento rápido desde móvil y escritorio.',
+		icon: Headphones,
+		accent: 'from-emerald-400/20 to-transparent',
+	},
+	{
+		name: 'Apple Podcasts',
+		status: 'Link activo al lanzamiento',
+		description: 'Para quien ya vive en el ecosistema Apple.',
+		icon: Podcast,
+		accent: 'from-fuchsia-400/20 to-transparent',
+	},
+	{
+		name: 'YouTube',
+		status: 'Canal al lanzamiento',
+		description: 'Cortes, highlights y piezas cortas cuando empiece la temporada.',
+		icon: PlayCircle,
+		accent: 'from-rose-400/20 to-transparent',
+	},
+	{
+		name: 'Pocket Casts',
+		status: 'Feed en preparación',
+		description: 'Otra opción sólida para escuchar sin depender de una sola app.',
+		icon: AudioLines,
+		accent: 'from-sky-400/20 to-transparent',
+	},
+];
+
+const signalHeights = [26, 48, 34, 64, 40, 78, 52, 88, 58, 72, 46, 92, 54, 66, 38, 74];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro + TailwindCSS</title>
-	</head>
+<MainLayout
+	title="Factual | Podcast en español sobre AI para developers"
+	description="Landing de Factual, el podcast en español sobre noticias AI, herramientas nuevas y cómo la inteligencia artificial cambia el trabajo de los developers."
+>
+	<main class="relative isolate overflow-hidden bg-[#070611] text-white">
+		<div class="page-noise absolute inset-0 -z-30"></div>
+		<div class="float-orb absolute -left-24 top-20 -z-20 h-72 w-72 rounded-full bg-fuchsia-500/18 blur-3xl"></div>
+		<div class="float-orb absolute right-[-6rem] top-[-2rem] -z-20 h-80 w-80 rounded-full bg-cyan-400/18 blur-3xl [animation-delay:-4s]"></div>
+		<div class="float-orb absolute bottom-24 left-1/2 -z-20 h-72 w-72 -translate-x-1/2 rounded-full bg-amber-300/10 blur-3xl [animation-delay:-7s]"></div>
+		<div class="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top_left,rgba(236,72,153,0.14),transparent_32%),radial-gradient(circle_at_top_right,rgba(34,211,238,0.16),transparent_28%),radial-gradient(circle_at_bottom,rgba(251,191,36,0.08),transparent_26%),linear-gradient(180deg,#070611_0%,#0b0b18_45%,#090814_100%)]"></div>
+		<div class="absolute inset-x-0 top-0 -z-10 h-px bg-white/10"></div>
 
-	<body>
-		<div class="grid place-items-center h-screen content-center">
-			<Button>Tailwind Button in Astro!</Button>
-			<a href="/markdown-page" class="p-4 underline">Markdown is also supported...</a>
-		</div>
-	</body>
-</html>
+		<section class="mx-auto min-h-screen w-full max-w-7xl px-6 py-6 sm:px-10 lg:px-12">
+			<header class="flex flex-wrap items-center justify-between gap-4 rounded-full border border-white/10 bg-white/5 px-5 py-3 backdrop-blur-xl">
+				<a href="#top" class="flex items-center gap-3">
+					<span class="flex size-10 items-center justify-center rounded-full bg-white text-[0.7rem] font-bold uppercase tracking-[0.32em] text-[#080613]">
+						F
+					</span>
+					<div>
+						<p class="font-display text-lg tracking-[-0.06em] text-white">Factual</p>
+						<p class="text-xs uppercase tracking-[0.32em] text-white/45">Podcast en español</p>
+					</div>
+				</a>
+
+				<nav class="hidden items-center gap-6 text-sm text-white/65 md:flex">
+					<a href="#de-que-va" class="transition hover:text-white">De qué va</a>
+					<a href="#hosts" class="transition hover:text-white">Hosts</a>
+					<a href="#escucha" class="transition hover:text-white">Dónde escucharnos</a>
+				</nav>
+
+				<div class="rounded-full border border-fuchsia-400/30 bg-fuchsia-400/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.28em] text-fuchsia-100">
+					Temporada 01 · Próximamente
+				</div>
+			</header>
+
+			<div class="grid gap-14 pb-16 pt-14 lg:grid-cols-[minmax(0,1.05fr)_30rem] lg:items-center lg:pt-20">
+				<section id="top" class="max-w-3xl">
+					<div class="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/6 px-4 py-2 text-xs uppercase tracking-[0.28em] text-white/70 backdrop-blur-xl">
+						<Mic2 className="size-3.5" />
+						Developers · makers · AI enthusiasts
+					</div>
+
+					<h1 class="mt-8 font-display text-[clamp(4.4rem,14vw,9.6rem)] leading-[0.88] tracking-[-0.11em] text-white">
+						Factual
+					</h1>
+
+					<p class="mt-6 max-w-2xl text-xl leading-8 text-white/86 sm:text-2xl sm:leading-9">
+						Dos amigos hablando cada semana sobre lo que está pasando en el mundo de la AI.
+					</p>
+					<p class="mt-4 max-w-xl text-base leading-7 text-white/62 sm:text-lg">
+						Noticias, herramientas nuevas y conversaciones sobre cómo la inteligencia artificial ya está
+						cambiando el trabajo de los developers.
+					</p>
+
+					<div class="mt-10 flex flex-wrap gap-3">
+						{
+							heroPlatforms.map((platform) => (
+								<a
+									href="#escucha"
+									class="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/8 px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/12"
+								>
+									{platform}
+								</a>
+							))
+						}
+					</div>
+
+					<div class="mt-8 flex flex-wrap items-center gap-4 text-sm text-white/55">
+						<div class="rounded-full border border-white/10 bg-white/5 px-4 py-2">Coming soon, sin humo.</div>
+						<div>Feed, clips y enlaces activos cuando salga la primera tanda.</div>
+					</div>
+				</section>
+
+				<aside class="relative overflow-hidden rounded-[2rem] border border-white/12 bg-white/8 p-6 shadow-[0_40px_120px_rgba(0,0,0,0.45)] backdrop-blur-2xl">
+					<div class="absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white/35 to-transparent"></div>
+					<div class="flex items-center justify-between">
+						<div>
+							<p class="text-xs uppercase tracking-[0.32em] text-white/42">Launch signal</p>
+							<p class="mt-2 font-display text-2xl tracking-[-0.06em] text-white">Semana a semana</p>
+						</div>
+						<div class="spin-slow flex size-12 items-center justify-center rounded-full border border-white/10 bg-white/8 text-cyan-200">
+							<BrainCircuit className="size-5" />
+						</div>
+					</div>
+
+					<div class="mt-8 grid grid-cols-3 gap-3">
+						<div class="rounded-[1.4rem] border border-white/10 bg-black/20 p-4">
+							<p class="text-xs uppercase tracking-[0.24em] text-white/38">Focus</p>
+							<p class="mt-4 font-display text-xl tracking-[-0.07em] text-white">AI</p>
+						</div>
+						<div class="rounded-[1.4rem] border border-white/10 bg-black/20 p-4">
+							<p class="text-xs uppercase tracking-[0.24em] text-white/38">Audience</p>
+							<p class="mt-4 font-display text-xl tracking-[-0.07em] text-white">Builders</p>
+						</div>
+						<div class="rounded-[1.4rem] border border-white/10 bg-black/20 p-4">
+							<p class="text-xs uppercase tracking-[0.24em] text-white/38">State</p>
+							<p class="mt-4 font-display text-xl tracking-[-0.07em] text-white">Soon</p>
+						</div>
+					</div>
+
+					<div class="mt-6 rounded-[1.6rem] border border-white/10 bg-[linear-gradient(180deg,rgba(10,14,28,0.92),rgba(8,8,18,0.78))] p-5">
+						<div class="mb-5 flex items-center justify-between text-xs uppercase tracking-[0.3em] text-white/36">
+							<span>Audio sketch</span>
+							<span>Pre-launch</span>
+						</div>
+						<div class="flex h-44 items-end gap-2">
+							{
+								signalHeights.map((height, index) => (
+									<span
+										class="signal-bar flex-1"
+										style={`--bar-height:${height}%; --bar-delay:${index * 0.12}s;`}
+									></span>
+								))
+							}
+						</div>
+						<div class="mt-5 flex flex-wrap gap-2">
+							<span class="rounded-full border border-fuchsia-400/18 bg-fuchsia-400/10 px-3 py-1 text-xs text-fuchsia-100/80">
+								noticias AI
+							</span>
+							<span class="rounded-full border border-cyan-300/18 bg-cyan-300/10 px-3 py-1 text-xs text-cyan-100/80">
+								dev workflows
+							</span>
+							<span class="rounded-full border border-amber-300/18 bg-amber-300/10 px-3 py-1 text-xs text-amber-100/80">
+								nuevas herramientas
+							</span>
+						</div>
+					</div>
+
+					<div class="mt-6 flex items-start gap-4 rounded-[1.5rem] border border-white/10 bg-white/[0.04] p-4">
+						<div class="mt-0.5 flex size-11 shrink-0 items-center justify-center rounded-2xl bg-white text-[#090714]">
+							<Rocket className="size-4" />
+						</div>
+						<div>
+							<p class="text-sm font-semibold text-white">Arrancamos pronto</p>
+							<p class="mt-1 text-sm leading-6 text-white/58">
+								La landing está aquí para abrir apetito antes del primer episodio. En cuanto haya feed,
+								activamos plataformas y primeros clips.
+							</p>
+						</div>
+					</div>
+				</aside>
+			</div>
+
+			<section id="de-que-va" class="py-10 sm:py-14">
+				<div class="max-w-2xl">
+					<p class="text-xs uppercase tracking-[0.34em] text-cyan-200/62">De qué va</p>
+					<h2 class="mt-4 max-w-xl font-display text-4xl tracking-[-0.08em] text-white sm:text-5xl">
+						Tres obsesiones. Una conversación semanal.
+					</h2>
+				</div>
+
+				<div class="mt-10 grid gap-5 lg:grid-cols-3">
+					{
+						pillars.map(({ title, description, icon: Icon, accent }) => (
+							<article class="group relative overflow-hidden rounded-[1.9rem] border border-white/12 bg-white/6 p-6 backdrop-blur-xl">
+								<div class={`absolute inset-x-0 top-0 h-28 bg-gradient-to-b ${accent}`}></div>
+								<div class="relative">
+									<div class="flex size-12 items-center justify-center rounded-2xl border border-white/10 bg-black/20 text-white">
+										<Icon className="size-5" />
+									</div>
+									<h3 class="mt-8 font-display text-2xl tracking-[-0.06em] text-white">{title}</h3>
+									<p class="mt-3 max-w-sm text-base leading-7 text-white/62">{description}</p>
+									<div class="mt-8 inline-flex items-center gap-2 text-sm text-white/48 transition group-hover:text-white/72">
+										<span>Señal, no relleno</span>
+										<ArrowRight className="size-4" />
+									</div>
+								</div>
+							</article>
+						))
+					}
+				</div>
+			</section>
+
+			<section id="hosts" class="py-10 sm:py-14">
+				<div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+					<div class="max-w-2xl">
+						<p class="text-xs uppercase tracking-[0.34em] text-fuchsia-200/60">Los hosts</p>
+						<h2 class="mt-4 font-display text-4xl tracking-[-0.08em] text-white sm:text-5xl">
+							Jorge Masta y Antonio Sejas
+						</h2>
+					</div>
+					<p class="max-w-lg text-sm leading-6 text-white/54">
+						Developers, makers y entusiastas de la AI. Bios cortas basadas en perfiles públicos para dar
+						contexto sin sobrecargar la landing.
+					</p>
+				</div>
+
+				<div class="mt-10 grid gap-6 lg:grid-cols-2">
+					{
+						hosts.map(({ name, role, description, image, tags, glow }) => (
+							<article class="relative overflow-hidden rounded-[2rem] border border-white/12 bg-white/6 p-6 backdrop-blur-xl">
+								<div class={`absolute -left-10 top-6 h-32 w-32 rounded-full blur-3xl ${glow}`}></div>
+								<div class="relative grid gap-6 sm:grid-cols-[8.5rem_minmax(0,1fr)] sm:items-center">
+									<div class="relative">
+										<div class={`absolute inset-0 rounded-[2rem] blur-2xl ${glow}`}></div>
+										<img
+											src={image}
+											alt={`Retrato gráfico de ${name}`}
+											class="relative h-36 w-full rounded-[2rem] border border-white/12 object-cover object-center shadow-[0_24px_60px_rgba(0,0,0,0.38)] sm:h-40"
+											loading="lazy"
+										/>
+									</div>
+									<div>
+										<p class="text-xs uppercase tracking-[0.3em] text-white/45">{role}</p>
+										<h3 class="mt-3 font-display text-3xl tracking-[-0.06em] text-white">{name}</h3>
+										<p class="mt-4 text-base leading-7 text-white/62">{description}</p>
+										<div class="mt-5 flex flex-wrap gap-2">
+											{
+												tags.map((tag) => (
+													<span class="rounded-full border border-white/12 bg-black/18 px-3 py-1 text-xs text-white/70">
+														{tag}
+													</span>
+												))
+											}
+										</div>
+									</div>
+								</div>
+							</article>
+						))
+					}
+				</div>
+			</section>
+
+			<section id="escucha" class="py-10 sm:py-14">
+				<div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+					<div class="max-w-xl">
+						<p class="text-xs uppercase tracking-[0.34em] text-amber-200/60">Dónde escucharnos</p>
+						<h2 class="mt-4 font-display text-4xl tracking-[-0.08em] text-white sm:text-5xl">
+							Listo para aterrizar en tus plataformas.
+						</h2>
+					</div>
+					<p class="max-w-lg text-sm leading-6 text-white/54">
+						El podcast aún no tiene episodios. Los feeds públicos y enlaces finales se activarán en el
+						lanzamiento, pero dejamos claro dónde va a vivir.
+					</p>
+				</div>
+
+				<div class="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+					{
+							platforms.map(({ name, status, description, icon: Icon, accent }) => (
+								<article class="group relative overflow-hidden rounded-[1.8rem] border border-white/12 bg-white/6 p-5 backdrop-blur-xl transition hover:-translate-y-1 hover:border-white/22 hover:bg-white/8">
+									<div class={`absolute inset-x-0 top-0 h-24 bg-gradient-to-b ${accent}`}></div>
+									<div class="relative">
+										<div class="flex items-start justify-between gap-4">
+										<div class="flex size-11 items-center justify-center rounded-2xl border border-white/10 bg-black/20 text-white">
+											<Icon className="size-5" />
+										</div>
+										<span class="rounded-full border border-white/10 bg-black/18 px-3 py-1 text-[11px] uppercase tracking-[0.22em] text-white/56">
+											{status}
+										</span>
+									</div>
+										<h3 class="mt-7 font-display text-2xl tracking-[-0.06em] text-white">{name}</h3>
+										<p class="mt-3 text-sm leading-6 text-white/58">{description}</p>
+									</div>
+								</article>
+							))
+						}
+					</div>
+			</section>
+		</section>
+	</main>
+</MainLayout>

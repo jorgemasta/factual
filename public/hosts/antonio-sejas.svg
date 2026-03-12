@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 960" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="104" y1="88" x2="702" y2="882" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#101521" />
+      <stop offset="1" stop-color="#090812" />
+    </linearGradient>
+    <radialGradient id="glowA" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(626 204) rotate(140.4) scale(288 260)">
+      <stop stop-color="#4AE7FF" stop-opacity=".86" />
+      <stop offset="1" stop-color="#4AE7FF" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowB" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(212 744) rotate(51.1) scale(314 260)">
+      <stop stop-color="#FDBA37" stop-opacity=".72" />
+      <stop offset="1" stop-color="#FDBA37" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="panel" x1="104" y1="136" x2="694" y2="844" gradientUnits="userSpaceOnUse">
+      <stop stop-color="rgba(255,255,255,.18)" />
+      <stop offset="1" stop-color="rgba(255,255,255,.04)" />
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="960" rx="48" fill="url(#bg)" />
+  <rect width="800" height="960" rx="48" fill="url(#glowA)" />
+  <rect width="800" height="960" rx="48" fill="url(#glowB)" />
+
+  <g opacity=".12" stroke="#fff">
+    <path d="M104 132H696" />
+    <path d="M104 258H696" />
+    <path d="M104 384H696" />
+    <path d="M104 510H696" />
+    <path d="M104 636H696" />
+    <path d="M104 762H696" />
+    <path d="M182 132V828" />
+    <path d="M400 132V828" />
+    <path d="M618 132V828" />
+  </g>
+
+  <rect x="92" y="92" width="616" height="776" rx="40" fill="#090812" fill-opacity=".42" stroke="url(#panel)" stroke-width="2" />
+
+  <circle cx="184" cy="190" r="34" fill="#0A0B12" fill-opacity=".72" stroke="rgba(255,255,255,.18)" />
+  <path d="M168 190C168 181.163 175.163 174 184 174C192.837 174 200 181.163 200 190V204C200 212.837 192.837 220 184 220C175.163 220 168 212.837 168 204V190Z" stroke="#F3F5FF" stroke-width="3" />
+  <path d="M184 220V236" stroke="#F3F5FF" stroke-linecap="round" stroke-width="3" />
+  <path d="M168 236H200" stroke="#F3F5FF" stroke-linecap="round" stroke-width="3" />
+
+  <text x="132" y="334" fill="#F6F4FF" font-family="Geist Variable, Geist, sans-serif" font-size="202" font-weight="800" letter-spacing="-16">AS</text>
+  <text x="136" y="414" fill="#F6F4FF" fill-opacity=".74" font-family="Geist Variable, Geist, sans-serif" font-size="32" font-weight="600" letter-spacing="6">ANTONIO SEJAS</text>
+  <text x="136" y="470" fill="#7EF0FF" font-family="Geist Variable, Geist, sans-serif" font-size="22" font-weight="700" letter-spacing="4">AUTOMATTIC / WORDPRESS TOOLING</text>
+
+  <rect x="136" y="544" width="178" height="52" rx="26" fill="#101628" stroke="rgba(255,255,255,.12)" />
+  <rect x="328" y="544" width="140" height="52" rx="26" fill="#101628" stroke="rgba(255,255,255,.12)" />
+  <rect x="482" y="544" width="178" height="52" rx="26" fill="#101628" stroke="rgba(255,255,255,.12)" />
+  <text x="163" y="577" fill="#F7F3FF" font-family="Geist Variable, Geist, sans-serif" font-size="18" font-weight="600">Automattic</text>
+  <text x="362" y="577" fill="#F7F3FF" font-family="Geist Variable, Geist, sans-serif" font-size="18" font-weight="600">MSc IA</text>
+  <text x="510" y="577" fill="#F7F3FF" font-family="Geist Variable, Geist, sans-serif" font-size="18" font-weight="600">Playground</text>
+
+  <text x="136" y="682" fill="#F6F4FF" fill-opacity=".74" font-family="Geist Variable, Geist, sans-serif" font-size="30" font-weight="600">developer tooling · web · AI</text>
+  <text x="136" y="732" fill="#F6F4FF" fill-opacity=".52" font-family="Geist Variable, Geist, sans-serif" font-size="22" font-weight="500">Ingeniero de software con foco en producto,</text>
+  <text x="136" y="764" fill="#F6F4FF" fill-opacity=".52" font-family="Geist Variable, Geist, sans-serif" font-size="22" font-weight="500">herramientas para developers y educación técnica.</text>
+</svg>
